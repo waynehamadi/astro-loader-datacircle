@@ -1,0 +1,61 @@
+{
+  "name": "@datacircle/astro-loader",
+  "version": "0.1.0",
+  "description": "Astro content loaders for Datacircle's open API. Load every GTM API, the best plans for each API, or one provider's plans. You need no API key.",
+  "keywords": [
+    "withastro",
+    "astro-loader",
+    "astro",
+    "content-layer",
+    "live-content",
+    "gtm",
+    "gtm-apis",
+    "api-pricing",
+    "datacircle"
+  ],
+  "homepage": "https://datacircle.dev",
+  "bugs": {
+    "url": "https://github.com/waynehamadi/astro-loader-datacircle/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waynehamadi/astro-loader-datacircle.git"
+  },
+  "license": "MIT",
+  "author": "Datacircle <wayne@datacircle.dev> (https://datacircle.dev)",
+  "contributors": [
+    "Wayne Hamadi <wayne@datacircle.dev>"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/stub.test.mjs",
+    "test:live": "npm run build && node --test tests/live.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "astro": "^6.0.0 || ^7.0.0"
+  },
+  "devDependencies": {
+    "astro": "7.4.13",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
